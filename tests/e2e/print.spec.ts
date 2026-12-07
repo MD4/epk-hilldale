@@ -1,6 +1,10 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
+import { riderCode } from '../../scripts/rider-code.mjs';
+import { riderFolder } from '../../src/lib/rider-path.mjs';
+
+const RIDER = await riderFolder(riderCode());
 
 const EMAIL = 'youplayibook@gmail.com';
 
@@ -32,7 +36,7 @@ test('the one-sheet lists shows and names itself plainly', async ({ page }) => {
 });
 
 test('the English tech rider has the patch list, the stage plot and its date', async ({ page }) => {
-  await page.goto('/en/tech/');
+  await page.goto(`/${RIDER}en/`);
   await expect(page.locator('table[data-patch] tbody tr')).toHaveCount(13);
   const plot = page.locator('svg[data-plot]');
   for (const name of ['Suli', 'Jojo', 'Leo', 'Marty']) await expect(plot).toContainText(name);
@@ -41,14 +45,13 @@ test('the English tech rider has the patch list, the stage plot and its date', a
   await expect(page.locator('main')).not.toContainText(/(\+33|0)[1-9]([ .]?\d{2}){4}/);
 });
 
-for (const file of [
-  'hilldale-onesheet-fr.pdf',
-  'hilldale-onesheet-en.pdf',
-  'hilldale-fiche-technique.pdf',
-  'hilldale-tech-rider.pdf',
+for (const path of [
+  'dist/downloads/hilldale-onesheet-fr.pdf',
+  'dist/downloads/hilldale-onesheet-en.pdf',
+  `dist/${RIDER}hilldale-fiche-technique.pdf`,
+  `dist/${RIDER}hilldale-tech-rider.pdf`,
 ]) {
-  test(`${file} is a single light page`, async () => {
-    const path = `dist/downloads/${file}`;
+  test(`${path.split('/').pop()} is a single light page`, async () => {
     expect(existsSync(path), `${path} is missing: npm run build makes it`).toBe(true);
     const pdf = await PDFDocument.load(readFileSync(path));
     expect(pdf.getPageCount()).toBe(1);
@@ -56,7 +59,7 @@ for (const file of [
   });
 }
 
-for (const route of ['/fr/onesheet/', '/en/onesheet/', '/fr/tech/', '/en/tech/']) {
+for (const route of ['/fr/onesheet/', '/en/onesheet/', `/${RIDER}fr/`, `/${RIDER}en/`]) {
   test(`${route} fits its page with nothing cut off`, async ({ page }) => {
     await page.goto(route);
     await page.evaluate(() => document.fonts.ready);

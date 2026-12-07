@@ -61,6 +61,10 @@ export interface Strings {
   download: string;
   technical: string;
   techSheet: string;
+  riderCode: string;
+  riderOpen: string;
+  riderHint: string;
+  riderWrong: string;
   oneSheet: string;
   techSummaryBand: string;
   techSummaryTrack: string;

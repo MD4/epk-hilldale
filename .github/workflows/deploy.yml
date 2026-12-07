@@ -38,12 +38,14 @@ jobs:
       - run: npm test
         env:
           RIDER_KEY: ${{ secrets.RIDER_KEY }}
+          RIDER_CODE: ${{ secrets.RIDER_CODE }}
 
       - name: Build the site, the PDFs and the press kit
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           RIDER_KEY: ${{ secrets.RIDER_KEY }}
+          RIDER_CODE: ${{ secrets.RIDER_CODE }}
         run: |
           npm run build
           node scripts/check-links.mjs

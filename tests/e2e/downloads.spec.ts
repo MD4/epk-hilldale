@@ -9,12 +9,7 @@ const LOGOS = ['symbol-black', 'symbol-white', 'wordmark-black', 'wordmark-white
   (n) => `logos/hilldale-${n}.png`,
 );
 const BIOS = ['bio/hilldale-bio-en.txt', 'bio/hilldale-bio-fr.txt'];
-export const PDFS = [
-  'hilldale-fiche-technique.pdf',
-  'hilldale-onesheet-en.pdf',
-  'hilldale-onesheet-fr.pdf',
-  'hilldale-tech-rider.pdf',
-];
+export const PDFS = ['hilldale-onesheet-en.pdf', 'hilldale-onesheet-fr.pdf'];
 
 const zipEntries = () =>
   execFileSync('unzip', ['-Z1', ZIP], { encoding: 'utf8' })
@@ -28,7 +23,7 @@ for (const lang of ['fr', 'en']) {
     const hrefs = await page
       .locator('a[href^="/downloads/"]')
       .evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute('href')!))]);
-    expect(hrefs.length).toBeGreaterThanOrEqual(11);
+    expect(hrefs.length).toBeGreaterThanOrEqual(10);
     for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
   });
 }
@@ -41,7 +36,7 @@ test('photo downloads are the untouched originals', async ({ request }) => {
   }
 });
 
-test('the ZIP holds exactly the photos, their credits, logos, bios and PDFs', () => {
+test('the ZIP holds exactly the photos, their credits, logos, bios and one-sheets, never the rider', () => {
   expect(zipEntries()).toEqual([...PHOTOS, CREDITS, ...LOGOS, ...BIOS, ...PDFS].sort());
 });
 

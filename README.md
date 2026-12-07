@@ -7,7 +7,7 @@ Electronic press kit for HILLDALE, dark hardcore from Nantes, France.
 One page in French and English, plus:
 
 - a one-sheet PDF in each language
-- a tech rider (French and English) with the stage plot
+- a tech rider (French and English) with the stage plot, behind a 6-digit access code
 - a ZIP with every photo, logo, PDF and the bio as text
 
 Everything is generated from a few content files, so the page, the PDFs and the ZIP never disagree.
@@ -23,7 +23,7 @@ Almost everything lives in `src/content/`:
 | Shows, press quotes, links, videos, line-up, EP credits, photos, "for fans of", set length, booking contact | `src/content/shared.ts` |
 | French text: bio, tagline, labels | `src/content/fr.ts` |
 | English text | `src/content/en.ts` |
-| Tech rider: input list, stage plot, hospitality, technical contact | `src/content/tech.ts` |
+| Tech rider: input list, stage plot, hospitality, technical contact | `src/content/tech.ts` (encrypted, see below) |
 
 ### Add a show
 
@@ -49,6 +49,23 @@ The page shows resized copies; the original is what people download.
 ### Keep private things private
 
 `resources/private/` is never committed or published. Original documents with phone numbers or other personal details go there.
+
+### The tech rider
+
+The rider is not public. Its source is committed only encrypted, as `src/content/tech.ts.enc`, and the site publishes its PDFs in a folder whose name comes from a 6-digit access code. Visitors type the code in the **Technique** section to open the PDF.
+
+Two values make this work. Neither is ever committed:
+
+| | On your machine | For the deploy (Settings › Secrets › Actions) |
+|---|---|---|
+| Encryption key | `resources/private/rider.key` | `RIDER_KEY` |
+| Access code (6 digits) | `resources/private/rider.code` | `RIDER_CODE` |
+
+Ask a bandmate who has them for the two files. Without the key, nothing builds.
+
+To edit the rider: `npm run build` (or `npm test`) decrypts it to `src/content/tech.ts`; edit that file, then run `npm run rider:seal` and commit `tech.ts.enc`. The decrypted file is never committed, and a build refuses to overwrite it while it has edits that are not sealed.
+
+To change the access code: put the new code in `resources/private/rider.code`, run `gh secret set RIDER_CODE < resources/private/rider.code`, then re-run the **Deploy** workflow. The old code stops working; PDFs already downloaded stay with whoever has them.
 
 ---
 
