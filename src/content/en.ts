@@ -6,9 +6,9 @@ export const en: Strings = {
   shareImageAlt: 'HILLDALE, four musicians sitting on stone steps under a white sky, with the band name across the top',
   ogLocale: 'en_GB',
   bioShort:
-    'HILLDALE is a four-piece from Nantes, France, playing dark, violent and melancholic hardcore laced with post-metal, death and black metal. Their self-titled debut EP came out on 31 October 2025. The band is writing its first full-length, the follow-up to the EP.',
+    'HILLDALE is a dark hardcore four-piece from Nantes, France. A compact, grimy sound, crushing rhythms and vocals that hit on every line. Self-titled debut EP out in October 2025, first full-length in the works.',
   bioLong:
-    'HILLDALE is a four-piece from Nantes, France, playing dark, violent and melancholic hardcore. Fed by post-metal, death and black metal, their music is immersive and uncompromising: a compact sound, crushing rhythms and vocals that hit on every line. There is something grimy, stubborn and fiercely intense about HILLDALE. The self-titled debut EP came out on 31 October 2025, with three videos made with Valentin Clemot (Violent Motion): Regarde, Agonie and Addictions. The band toured in November 2025, opened for Coilguns, then went back on the road in autumn 2026 alongside UNSAFE and Massue, up to Winteriip Fest near Tours. HILLDALE is writing its first full-length, the follow-up to the EP.',
+    'HILLDALE is a four-piece from Nantes, France, playing dark, violent and melancholic hardcore. Fed by post-metal, death and black metal, their music is immersive and uncompromising. There is something grimy, stubborn and fiercely intense about the band.\n\nThe self-titled debut EP came out on 31 October 2025, with three videos directed by Valentin Clemot (Violent Motion): Regarde, Agonie and Addictions. Since then, HILLDALE has been touring France, sharing bills with Coilguns, UNSAFE, Arkangel and Temple Guard.\n\nThe band is now writing its first full-length.',
   pressKit: 'Press kit',
   bookTheBand: 'Book the band',
   pressKitZip: 'Press kit (ZIP)',
@@ -28,6 +28,7 @@ export const en: Strings = {
   creditArtwork: 'Artwork',
   bio: 'Bio',
   readMore: 'Read the long version',
+  readLess: 'Back to the short version',
   copy: 'Copy text',
   copied: 'Copied',
   photosLogos: 'Photos and logos',

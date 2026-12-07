@@ -22,7 +22,8 @@ const { target, label, copiedLabel } = Astro.props;
     button.addEventListener('click', async () => {
       const source = document.querySelector('[data-bio="' + button.dataset.copy + '"]');
       try {
-        await navigator.clipboard.writeText(source.textContent.trim());
+        // innerText keeps the blank line between paragraphs.
+        await navigator.clipboard.writeText(source.innerText.trim());
         button.textContent = button.dataset.copiedLabel;
         setTimeout(() => (button.textContent = label), 2000);
       } catch {

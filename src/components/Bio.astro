@@ -12,11 +12,13 @@ const { t } = Astro.props.c;
 <section id="bio" class="section wrap split">
   <h2 class="display">{t.bio}</h2>
   <div class="body">
-    <p class="lead" data-bio="short">{t.bioShort}</p>
-    <CopyButton target="short" label={t.copy} copiedLabel={t.copied} />
+    <div class="short">
+      <p class="lead" data-bio="short">{t.bioShort}</p>
+      <CopyButton target="short" label={t.copy} copiedLabel={t.copied} />
+    </div>
     <details>
-      <summary class="label">{t.readMore}</summary>
-      <p data-bio="long">{t.bioLong}</p>
+      <summary class="label"><span class="more">{t.readMore}</span><span class="less">{t.readLess}</span></summary>
+      <div class="long" data-bio="long">{t.bioLong.split('\n\n').map((paragraph) => <p>{paragraph}</p>)}</div>
       <CopyButton target="long" label={t.copy} copiedLabel={t.copied} />
     </details>
   </div>
@@ -40,6 +42,19 @@ const { t } = Astro.props.c;
     max-width: 44rem;
   }
 
+  .short {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  /* The long version replaces the short one, which it already contains. */
+  .body:has(details[open]) .short,
+  details[open] .more,
+  details:not([open]) .less {
+    display: none;
+  }
+
   .lead {
     font-size: 1.3rem;
     line-height: 1.4;
@@ -57,9 +72,11 @@ const { t } = Astro.props.c;
     cursor: pointer;
   }
 
-  details p {
-    font-size: 1.05rem;
+  .long {
+    display: grid;
+    gap: 1rem;
     margin-bottom: 1.25rem;
+    font-size: 1.05rem;
   }
 
   @media (max-width: 800px) {

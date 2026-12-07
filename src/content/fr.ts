@@ -6,9 +6,9 @@ export const fr: Strings = {
   shareImageAlt: 'HILLDALE, quatre musiciens assis sur des marches de pierre sous un ciel blanc, le nom du groupe en haut',
   ogLocale: 'fr_FR',
   bioShort:
-    'HILLDALE est un quatuor nantais qui joue un hardcore sombre, violent et mélancolique, nourri de post-metal, de death et de black metal. Son premier EP, éponyme, est sorti le 31 octobre 2025. Le groupe écrit son premier album, la suite de cet EP.',
+    'HILLDALE est un quatuor de hardcore sombre venu de Nantes. Un son compact et poisseux, des rythmiques écrasantes, un chant qui frappe à chaque phrasé. Premier EP éponyme sorti en octobre 2025, premier album en cours d’écriture.',
   bioLong:
-    'HILLDALE est un quatuor nantais qui joue un hardcore sombre, violent et mélancolique. Nourrie de post-metal, de death et de black metal, sa musique est immersive et sans concession : un son compact, des rythmiques écrasantes, un chant qui frappe à chaque phrase. Il y a quelque chose de poisseux, de tenace et d’une grande intensité dans l’identité de HILLDALE. Le premier EP, éponyme, est sorti le 31 octobre 2025, accompagné de trois clips réalisés avec Valentin Clemot (Violent Motion) : Regarde, Agonie et Addictions. Le groupe a tourné en novembre 2025, ouvert pour Coilguns, puis repris la route à l’automne 2026 aux côtés d’UNSAFE et de Massue, jusqu’au Winteriip Fest près de Tours. HILLDALE écrit son premier album, la suite de cet EP.',
+    'HILLDALE est un quatuor nantais qui joue un hardcore sombre, violent et mélancolique. Nourrie de post-metal, de death et de black metal, sa musique est immersive et sans concession. Il y a quelque chose de poisseux, de tenace et d’une grande intensité dans l’identité du groupe.\n\nSon premier EP, éponyme, sort le 31 octobre 2025 avec trois clips réalisés par Valentin Clemot (Violent Motion) : Regarde, Agonie et Addictions. Depuis, HILLDALE tourne à travers la France et partage l’affiche avec Coilguns, UNSAFE, Arkangel ou Temple Guard.\n\nLe groupe écrit aujourd’hui son premier album.',
   pressKit: 'Dossier de presse',
   bookTheBand: 'Booker le groupe',
   pressKitZip: 'Kit presse (ZIP)',
@@ -28,6 +28,7 @@ export const fr: Strings = {
   creditArtwork: 'Artwork',
   bio: 'Bio',
   readMore: 'Lire la version longue',
+  readLess: 'Revenir à la version courte',
   copy: 'Copier le texte',
   copied: 'Copié',
   photosLogos: 'Photos et logos',

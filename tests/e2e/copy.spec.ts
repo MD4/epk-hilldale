@@ -26,12 +26,29 @@ test('when the clipboard is refused, copy selects the text instead', async ({ pa
     .toBe(await shortBio(page));
 });
 
-test('read more reveals the long bio', async ({ page }) => {
+test('read more swaps the short bio for the long one, and back', async ({ page }) => {
   await page.goto('/fr/');
+  const short = page.locator('[data-bio="short"]');
   const long = page.locator('[data-bio="long"]');
   await expect(long).toBeHidden();
   await page.locator('#bio summary').click();
   await expect(long).toBeVisible();
+  await expect(short).toBeHidden();
+  await expect(page.locator('#bio summary .less')).toBeVisible();
+  await expect(page.locator('#bio summary .more')).toBeHidden();
+  await expect(long.locator('p')).toHaveCount(3);
+  await page.locator('#bio summary').click();
+  await expect(short).toBeVisible();
+  await expect(long).toBeHidden();
+});
+
+test('copying the long bio keeps its paragraphs apart', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/en/');
+  await page.locator('#bio summary').click();
+  await page.locator('#bio details [data-copy]').click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied.split(/\n\s*\n/)).toHaveLength(3);
 });
 
 test.describe('without JavaScript', () => {

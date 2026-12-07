@@ -53,6 +53,7 @@ export interface Strings {
   creditArtwork: string;
   bio: string;
   readMore: string;
+  readLess: string;
   copy: string;
   copied: string;
   photosLogos: string;

@@ -167,9 +167,9 @@ test('on a wide screen the page stays a moderate width', async ({ page }) => {
   expect(Math.abs(hero!.x - (1920 - hero!.x - hero!.width))).toBeLessThanOrEqual(1);
 });
 
-test('the bio ends on the album sentence the band chose', async ({ page }) => {
+test('the short bio ends on the album in the works', async ({ page }) => {
   await page.goto('/en/');
-  await expect(page.locator('[data-bio="short"]')).toContainText('writing its first full-length, the follow-up to the EP');
+  await expect(page.locator('[data-bio="short"]')).toContainText('first full-length in the works');
 });
 
 test('the English header gives the top quote in English, marked as a translation', async ({ page }) => {
