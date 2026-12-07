@@ -44,6 +44,29 @@ for (const lang of ['fr', 'en'] as const) {
   });
 }
 
+test('a failed check empties the boxes so typing the code again retries it', async ({ page }) => {
+  await page.route('**/*.pdf', (route) => route.fulfill({ status: 503 }));
+  await page.goto('/en/rider/');
+  await page.locator('#rider-code').pressSequentially(CODE);
+  await expect(page.locator('[data-rider-message]')).toHaveText('Could not check the code, type it again.');
+  await expect(page.locator('#rider-code')).toHaveValue('');
+  await page.unroute('**/*.pdf');
+  const opened = page.waitForRequest((r) => r.method() === 'GET' && r.url().endsWith(RIDER_PDF.en));
+  await page.locator('#rider-code').pressSequentially(CODE);
+  await opened;
+});
+
+test('a digit always goes at the end, wherever the caret was moved', async ({ page }) => {
+  await page.route('**/*.pdf', (route) => route.fulfill({ status: 404 }));
+  await page.goto('/en/rider/');
+  const input = page.locator('#rider-code');
+  await input.pressSequentially('123');
+  await input.press('Home');
+  await input.click({ position: { x: 5, y: 5 } });
+  await input.pressSequentially('4');
+  await expect(input).toHaveValue('1234');
+});
+
 test('the rider is published only inside its coded folder', async ({ request }) => {
   for (const path of ['/fr/tech/', '/en/tech/', ...Object.values(RIDER_PDF).map((pdf) => `/downloads/${pdf}`)]) {
     expect((await request.get(path)).status(), path).toBe(404);

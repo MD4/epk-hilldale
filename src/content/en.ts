@@ -44,7 +44,7 @@ export const en: Strings = {
   riderAsk: 'Ask for the code',
   riderMailSubject: 'HILLDALE, tech rider code',
   riderWrong: 'Wrong code. Type the 6 digits again.',
-  riderError: 'Could not check the code, try again.',
+  riderError: 'Could not check the code, type it again.',
   riderOk: 'Code accepted. The PDF is opening.',
   riderFallback: 'Open the PDF',
   riderBack: 'Back to the press kit',

@@ -94,19 +94,26 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
         fallback.hidden = false;
         say(ok!);
         location.href = url;
-      } else if (response.status === 404) {
-        root.dataset.state = 'wrong';
-        input.setAttribute('aria-invalid', 'true');
-        input.value = '';
-        draw();
-        say(wrong!);
       } else {
-        say(error!);
+        fail(response.status === 404 ? 'wrong' : 'error');
       }
     } catch {
-      if (mine === attempt) say(error!);
+      if (mine === attempt) fail('error');
     }
   };
+
+  // Wrong code or failed check: the boxes empty, so typing the code again is the retry.
+  const fail = (state: 'wrong' | 'error') => {
+    root.dataset.state = state;
+    input.setAttribute('aria-invalid', String(state === 'wrong'));
+    input.value = '';
+    draw();
+    say(state === 'wrong' ? wrong! : error!);
+  };
+
+  // The field is invisible, so its caret stays at the end, where the boxes show the next digit goes.
+  const caretToEnd = () => input.setSelectionRange(input.value.length, input.value.length);
+  for (const type of ['focus', 'click', 'keyup', 'select']) input.addEventListener(type, caretToEnd);
 
   input.addEventListener('input', () => {
     input.value = input.value.replace(/\D/g, '').slice(0, 6);
@@ -118,6 +125,7 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
       say(paste!);
     }
     draw();
+    caretToEnd();
     if (input.value.length === 6) check(input.value);
   });
   draw();
@@ -228,6 +236,11 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
   .message {
     min-height: 1.5rem;
     color: var(--muted);
+  }
+
+  [data-state='error'] .message {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   [data-state='wrong'] .message {

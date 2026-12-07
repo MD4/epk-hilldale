@@ -44,7 +44,7 @@ export const fr: Strings = {
   riderAsk: 'Demander le code',
   riderMailSubject: 'HILLDALE, code de la fiche technique',
   riderWrong: 'Code incorrect. Retapez les 6 chiffres.',
-  riderError: 'Vérification impossible, réessayez.',
+  riderError: 'Vérification impossible, retapez le code.',
   riderOk: 'Code accepté. Le PDF s’ouvre.',
   riderFallback: 'Ouvrir le PDF',
   riderBack: 'Retour au dossier de presse',
