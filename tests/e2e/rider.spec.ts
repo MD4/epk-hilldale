@@ -18,20 +18,22 @@ for (const lang of ['fr', 'en'] as const) {
     await expect(page.locator('main')).toContainText(lang === 'fr' ? 'Code sur demande auprès du booking.' : 'Ask booking for the code.');
   });
 
-  test(`/${lang}/rider/ opens the ${lang} rider as soon as the 6th digit is typed`, async ({ page, request }) => {
+  test(`/${lang}/rider/ offers the ${lang} rider for download once the 6th digit is typed`, async ({ page }) => {
     await page.goto(`/${lang}/rider/`);
-    // Headless Chromium downloads a PDF instead of showing it, so the page's GET is what is checked.
-    const opened = page.waitForRequest((r) => r.method() === 'GET' && r.url().endsWith(`/${RIDER}${RIDER_PDF[lang]}`));
+    const button = page.locator('[data-rider-download]');
+    await expect(button).toBeHidden();
     await page.locator('#rider-code').pressSequentially(CODE);
-    const response = await request.get((await opened).url());
-    expect(response.headers()['content-type']).toBe('application/pdf');
+    await expect(button).toBeFocused();
+    await expect(page).toHaveURL(`/${lang}/rider/`);
+    const [file] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    expect(file.suggestedFilename()).toBe(RIDER_PDF[lang]);
+    expect(file.url()).toContain(`/${RIDER}`);
   });
 
   test(`/${lang}/rider/ accepts a pasted code`, async ({ page }) => {
     await page.goto(`/${lang}/rider/`);
-    const opened = page.waitForRequest((r) => r.method() === 'GET' && r.url().endsWith(RIDER_PDF[lang]));
     await page.locator('#rider-code').fill(`${CODE.slice(0, 3)} ${CODE.slice(3)}`);
-    await opened;
+    await expect(page.locator('[data-rider-download]')).toBeVisible();
   });
 
   test(`/${lang}/rider/ empties the boxes and says so when the code is wrong`, async ({ page }) => {
@@ -51,9 +53,8 @@ test('a failed check empties the boxes so typing the code again retries it', asy
   await expect(page.locator('[data-rider-message]')).toHaveText('Could not check the code, type it again.');
   await expect(page.locator('#rider-code')).toHaveValue('');
   await page.unroute('**/*.pdf');
-  const opened = page.waitForRequest((r) => r.method() === 'GET' && r.url().endsWith(RIDER_PDF.en));
   await page.locator('#rider-code').pressSequentially(CODE);
-  await opened;
+  await expect(page.locator('[data-rider-download]')).toBeVisible();
 });
 
 test('a digit always goes at the end, wherever the caret was moved', async ({ page }) => {

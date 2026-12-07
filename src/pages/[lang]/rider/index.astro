@@ -42,8 +42,13 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
           </div>
           <p class="message" id="rider-message" aria-live="polite">
             <span data-rider-message>{t.riderPaste}</span>
-            <a data-rider-fallback hidden>{t.riderFallback}</a>
           </p>
+          <a class="btn download" data-rider-download download hidden>
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 1v11M3 7l5 5 5-5M1 17h14"></path>
+            </svg>
+            {t.riderDownload}
+          </a>
           <noscript><p class="message">{t.riderNoScript}</p></noscript>
         </div>
 
@@ -63,7 +68,7 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
   const input = root.querySelector('input')!;
   const boxes = [...root.querySelectorAll<HTMLElement>('.box')];
   const message = root.querySelector<HTMLElement>('[data-rider-message]')!;
-  const fallback = root.querySelector<HTMLAnchorElement>('[data-rider-fallback]')!;
+  const download = root.querySelector<HTMLAnchorElement>('[data-rider-download]')!;
   const { base, pdf, paste, wrong, error, ok } = root.dataset;
   let attempt = 0;
 
@@ -90,10 +95,10 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
       if (response.ok) {
         root.dataset.state = 'ok';
         input.setAttribute('aria-invalid', 'false');
-        fallback.href = url;
-        fallback.hidden = false;
+        download.href = url;
+        download.hidden = false;
         say(ok!);
-        location.href = url;
+        download.focus();
       } else {
         fail(response.status === 404 ? 'wrong' : 'error');
       }
@@ -121,7 +126,7 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
     if (root.dataset.state !== 'idle') {
       root.dataset.state = 'idle';
       input.removeAttribute('aria-invalid');
-      fallback.hidden = true;
+      download.hidden = true;
       say(paste!);
     }
     draw();
@@ -253,8 +258,17 @@ const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMa
     font-weight: 600;
   }
 
-  .message a {
-    margin-left: 0.5rem;
+  .download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 30rem;
+    min-height: 3.5rem;
+  }
+
+  .download[hidden] {
+    display: none;
   }
 
   .ask {

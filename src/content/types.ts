@@ -71,7 +71,7 @@ export interface Strings {
   riderWrong: string;
   riderError: string;
   riderOk: string;
-  riderFallback: string;
+  riderDownload: string;
   riderBack: string;
   riderNoScript: string;
   techSheetNote: string;
