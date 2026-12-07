@@ -65,6 +65,7 @@ export interface Strings {
   riderOpen: string;
   riderHint: string;
   riderWrong: string;
+  riderError: string;
   oneSheet: string;
   techSummaryBand: string;
   techSummaryTrack: string;

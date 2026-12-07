@@ -40,6 +40,7 @@ export const fr: Strings = {
   riderOpen: 'Ouvrir',
   riderHint: 'Code sur demande auprès du booking.',
   riderWrong: 'Code incorrect.',
+  riderError: 'Vérification impossible, réessayez.',
   oneSheet: 'One-sheet (PDF)',
   techSummaryBand: 'Quatre musiciens : chant, guitare, basse, batterie.',
   techSummaryTrack: 'Bande pour la deuxième guitare, trois sorties ligne à la batterie.',
