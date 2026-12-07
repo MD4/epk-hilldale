@@ -10,5 +10,8 @@ playwright-report/
 # Source files with personal details (phone numbers, original documents). Never published.
 resources/private/
 
+# The tech rider's source, decrypted from src/content/tech.ts.enc by scripts/rider.mjs.
+src/content/tech.ts
+
 .DS_Store
 

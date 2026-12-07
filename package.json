@@ -5,12 +5,16 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "predev": "node scripts/rider.mjs open",
     "dev": "astro dev",
+    "prebuild": "node scripts/rider.mjs open",
     "build": "astro build && node scripts/build-pdfs.mjs && node scripts/postbuild.mjs",
     "preview": "node scripts/serve-dist.mjs 4400",
     "astro": "astro",
+    "pretest": "node scripts/rider.mjs open",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "rider:seal": "node scripts/rider.mjs seal"
   },
   "dependencies": {
     "astro": "^7.4.13",
