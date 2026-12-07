@@ -3,7 +3,6 @@ import Bio from '../../components/Bio.astro';
 import Contact from '../../components/Contact.astro';
 import Gallery from '../../components/Gallery.astro';
 import Header from '../../components/Header.astro';
-import Lineup from '../../components/Lineup.astro';
 import Media from '../../components/Media.astro';
 import Press from '../../components/Press.astro';
 import Technical from '../../components/Technical.astro';
@@ -28,7 +27,6 @@ const c = getContent(Astro.params.lang as Lang);
       <Media c={c} />
       <Bio c={c} />
       <Press c={c} />
-      <Lineup c={c} />
       <Gallery c={c} />
       <Technical c={c} />
     </main>

@@ -60,9 +60,10 @@ const qr = await QRCode.toString(pageUrl, { type: 'svg', margin: 0 });
         <p>{s.members.map((m) => `${m.name} (${roles[m.role]})`).join(', ')}</p>
       </div>
       <div>
-        <p class="label">{t.booking}</p>
+        <p class="label">{t.booking}{s.booking.agency && ` · ${s.booking.agency}`}</p>
         <p class="strong">{s.booking.name}</p>
         <p><a href={`mailto:${s.booking.email}`}>{s.booking.email}</a></p>
+        <p class="gap"><span class="label">{t.bandContact}</span> {s.contact.name} · <a href={`mailto:${s.contact.email}`}>{s.contact.email}</a></p>
       </div>
     </div>
 

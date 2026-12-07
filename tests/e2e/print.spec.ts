@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 
-const EMAIL = 'hilldaledowntempo44@gmail.com';
+const EMAIL = 'youplayibook@gmail.com';
 
 test('the French one-sheet carries the essentials', async ({ page }) => {
   await page.goto('/fr/');
@@ -19,7 +19,7 @@ test('the French one-sheet carries the essentials', async ({ page }) => {
 
 test('the one-sheet leaves out empty optional content', async ({ page }) => {
   await page.goto('/en/onesheet/');
-  await expect(page.locator('[data-field="fans-of"]')).toContainText('Hexis');
+  await expect(page.locator('[data-field="fans-of"]')).toContainText('The Acacia Strain');
   await expect(page.locator('[data-shows] li')).toHaveCount(5);
   await expect(page.locator('[data-shows]')).toContainText(/Upcoming|Past/);
 });

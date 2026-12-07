@@ -21,9 +21,12 @@ const links = [
 <footer id="contact" class="contact wrap">
   <Image src={logo('hilldale-symbol-white.png')} alt="" width={88} loading="lazy" class="cross" />
   <div class="booking">
-    <h2 class="label">{t.booking}</h2>
+    <h2 class="label">{t.booking}{s.booking.agency && ` · ${s.booking.agency}`}</h2>
     <p class="display">{s.booking.name}</p>
     <p><a class="email" href={`mailto:${s.booking.email}`}>{s.booking.email}</a></p>
+    <h2 class="label gap">{t.bandContact}</h2>
+    <p class="display">{s.contact.name}</p>
+    <p><a class="email" href={`mailto:${s.contact.email}`}>{s.contact.email}</a></p>
   </div>
   <ul class="label">
     {links.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
@@ -49,6 +52,10 @@ const links = [
   .booking {
     display: grid;
     gap: 0.5rem;
+  }
+
+  .gap {
+    margin-top: 1rem;
   }
 
   .email {

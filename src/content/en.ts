@@ -6,9 +6,9 @@ export const en: Strings = {
   shareImageAlt: 'HILLDALE, four musicians sitting on stone steps under a white sky, with the band name across the top',
   ogLocale: 'en_GB',
   bioShort:
-    'HILLDALE is a four-piece from Nantes, France, playing dark hardcore laced with post-metal, death and black metal. Their self-titled debut EP came out on 31 October 2025. The band is writing its first full-length, the follow-up to the EP.',
+    'HILLDALE is a four-piece from Nantes, France, playing dark, violent and melancholic hardcore laced with post-metal, death and black metal. Their self-titled debut EP came out on 31 October 2025. The band is writing its first full-length, the follow-up to the EP.',
   bioLong:
-    'HILLDALE is a four-piece from Nantes, France. Their hardcore is dark, heavy and melancholic, pulling from post-metal, death and black metal: a low, compact sound, crushing rhythms and vocals that hit on every line. The self-titled debut EP came out on 31 October 2025, with three videos made with Valentin Clemot (Violent Motion): Regarde, Agonie and Addictions. The band toured in November 2025 and closed the year opening for Coilguns. HILLDALE is writing its first full-length, the follow-up to the EP.',
+    'HILLDALE is a four-piece from Nantes, France, playing dark, violent and melancholic hardcore. Fed by post-metal, death and black metal, their music is immersive and uncompromising: a compact sound, crushing rhythms and vocals that hit on every line. There is something grimy, stubborn and fiercely intense about HILLDALE. The self-titled debut EP came out on 31 October 2025, with three videos made with Valentin Clemot (Violent Motion): Regarde, Agonie and Addictions. The band toured in November 2025, opened for Coilguns, then went back on the road in autumn 2026 alongside UNSAFE and Massue, up to Winteriip Fest near Tours. HILLDALE is writing its first full-length, the follow-up to the EP.',
   pressKit: 'Press kit',
   bookTheBand: 'Book the band',
   pressKitZip: 'Press kit (ZIP)',
@@ -16,6 +16,7 @@ export const en: Strings = {
   lineup: 'Line-up',
   press: 'Press',
   booking: 'Booking',
+  bandContact: 'Band and press',
   listenWatch: 'Listen and watch',
   officialVideo: 'Official video',
   playEp: 'Play the EP here',

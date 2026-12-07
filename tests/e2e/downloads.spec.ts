@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 
 const ZIP = 'dist/downloads/hilldale-presskit.zip';
 const PHOTOS = ['01', '09', '10', '12'].map((n) => `photos/hilldale-promo-${n}.jpg`);
+const CREDITS = 'photos/credits.txt';
 const LOGOS = ['symbol-black', 'symbol-white', 'wordmark-black', 'wordmark-white'].map(
   (n) => `logos/hilldale-${n}.png`,
 );
@@ -40,8 +41,8 @@ test('photo downloads are the untouched originals', async ({ request }) => {
   }
 });
 
-test('the ZIP holds exactly the photos, logos, bios and PDFs', () => {
-  expect(zipEntries()).toEqual([...PHOTOS, ...LOGOS, ...BIOS, ...PDFS].sort());
+test('the ZIP holds exactly the photos, their credits, logos, bios and PDFs', () => {
+  expect(zipEntries()).toEqual([...PHOTOS, CREDITS, ...LOGOS, ...BIOS, ...PDFS].sort());
 });
 
 test('nothing private is published', () => {
@@ -65,4 +66,9 @@ test('the French bio file carries the French short bio', async ({ page }) => {
   const shortBio = await page.locator('[data-bio="short"]').evaluate((el) => el.textContent!.trim());
   const text = execFileSync('unzip', ['-p', ZIP, 'bio/hilldale-bio-fr.txt'], { encoding: 'utf8' });
   expect(text).toContain(shortBio);
+});
+
+test('the ZIP credits the photographer of every photo', () => {
+  const text = execFileSync('unzip', ['-p', ZIP, CREDITS], { encoding: 'utf8' });
+  for (const photo of PHOTOS) expect(text).toContain(`${photo.replace('photos/', '')}: Nolann Jeanneau`);
 });

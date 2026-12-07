@@ -76,7 +76,7 @@ const L = tech.labels;
 
     <footer>
       <p><span class="label">{L.contact}</span> {tech.contact.name} ({tech.contact.role}) · {tech.contact.email}</p>
-      <p><span class="label">{L.booking}</span> {s.booking.name} · {s.booking.email}</p>
+      <p><span class="label">{L.booking}</span> {s.booking.name}{s.booking.agency && ` (${s.booking.agency})`} · {s.booking.email}</p>
     </footer>
   </div>
 </Print>

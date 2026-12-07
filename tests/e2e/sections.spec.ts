@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const EMAIL = 'hilldaledowntempo44@gmail.com';
+const EMAIL = 'youplayibook@gmail.com';
 const TAGLINE = { fr: 'Dark hardcore de Nantes', en: 'Dark hardcore from Nantes, France' };
 
 for (const lang of ['fr', 'en'] as const) {
@@ -11,7 +11,7 @@ for (const lang of ['fr', 'en'] as const) {
 
     test('sections come in the agreed order', async ({ page }) => {
       const ids = await page.locator('main > [id]').evaluateAll((els) => els.map((el) => el.id));
-      expect(ids).toEqual(['top', 'listen', 'bio', 'press', 'lineup', 'photos', 'technical']);
+      expect(ids).toEqual(['top', 'listen', 'bio', 'press', 'photos', 'technical']);
       await expect(page.locator('main + footer#contact')).toHaveCount(1);
     });
 
@@ -62,7 +62,7 @@ for (const lang of ['fr', 'en'] as const) {
 
     test('the bios are final and the confirmed shows are listed', async ({ page }) => {
       await expect(page.locator('#bio')).not.toContainText(/DRAFT|BROUILLON/);
-      await expect(page.locator('#press [data-shows] li')).toHaveCount(10);
+      await expect(page.locator('#press [data-shows] li')).toHaveCount(16);
       await expect(page.locator('#press [data-shows]')).toContainText('Coilguns');
       await expect(page.locator('#press [data-shows]')).toContainText('Poum Poum T’chak');
     });
@@ -94,10 +94,6 @@ for (const lang of ['fr', 'en'] as const) {
       await expect(quotes.nth(1)).toContainText('Du son, des mots');
     });
 
-    test('the line-up lists the four members by first name', async ({ page }) => {
-      await expect(page.locator('#lineup [data-member]')).toHaveText([/^Jojo$/, /^Suli$/, /^Leo$/, /^Marty$/]);
-    });
-
     test('photos are previews with alt text, never the originals', async ({ page }) => {
       const previews = page.locator('#photos [data-photo] img');
       await expect(previews).toHaveCount(4);
@@ -108,8 +104,9 @@ for (const lang of ['fr', 'en'] as const) {
     });
 
     test('optional content shows when known and leaves nothing behind when not', async ({ page }) => {
-      await expect(page.locator('[data-field="photo-credit"]')).toHaveCount(0);
-      await expect(page.locator('#top [data-field="fans-of"]')).toContainText('Hexis');
+      await expect(page.locator('[data-field="photo-credit"]')).toHaveCount(4);
+      await expect(page.locator('[data-field="photo-credit"]').first()).toContainText('Nolann Jeanneau');
+      await expect(page.locator('#top [data-field="fans-of"]')).toContainText('The Acacia Strain');
       await expect(page.locator('#technical [data-field="set-length"]')).toContainText('33');
       await expect(page.locator('#listen [data-field="credits"]')).toContainText('Christophe Hogomat');
       await expect(page.locator('#listen [data-field="credits"]')).toContainText('Thibault Chaumont');
@@ -142,9 +139,9 @@ test.describe('on 9 December 2026', () => {
     const upcoming = page.locator('#press [data-shows-group="upcoming"]');
     const past = page.locator('#press [data-shows-group="past"]');
     await expect(upcoming.locator('h4')).toHaveText('Upcoming');
-    await expect(upcoming.locator('li .date')).toHaveText(['09.12.2026', '10.12.2026', '30.01.2027']);
+    await expect(upcoming.locator('li .date')).toHaveText(['09.12.2026', '10.12.2026', '11.12.2026', '12.12.2026', '15.01.2027', '30.01.2027']);
     await expect(past.locator('h4')).toHaveText('Past');
-    await expect(past.locator('li')).toHaveCount(7);
+    await expect(past.locator('li')).toHaveCount(10);
     await expect(past.locator('li .date').first()).toHaveText('13.11.2026');
   });
 });
@@ -153,7 +150,7 @@ test('once every show is behind us, the upcoming label disappears', async ({ pag
   await page.clock.setFixedTime(new Date('2027-02-01T12:00:00'));
   await page.goto('/fr/');
   await expect(page.locator('#press [data-shows-group="upcoming"]')).toBeHidden();
-  await expect(page.locator('#press [data-shows-group="past"] li')).toHaveCount(10);
+  await expect(page.locator('#press [data-shows-group="past"] li')).toHaveCount(16);
   await expect(page.locator('#press [data-shows-group="past"] h4')).toHaveText('Passés');
 });
 

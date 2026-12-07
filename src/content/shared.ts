@@ -5,7 +5,8 @@ export const shared: Shared = {
   // Set indexable to true to let search engines list the page.
   // The public address itself comes from astro.config.mjs.
   SITE: { indexable: true },
-  booking: { name: 'Jojo', email: 'hilldaledowntempo44@gmail.com' },
+  booking: { name: 'Yasmine', agency: 'Punchy Entertainment', email: 'youplayibook@gmail.com' },
+  contact: { name: 'Jojo', email: 'hilldaledowntempo44@gmail.com' },
   links: {
     instagram: 'https://www.instagram.com/hilldale_band/',
     facebook: 'https://www.facebook.com/Hilldale.band/',
@@ -56,20 +57,27 @@ export const shared: Shared = {
   ],
   // Only shows with confirmed: true appear on the page.
   shows: [
+    { date: '2026-12-12', city: 'La Ville-aux-Dames', venue: 'Winteriip Fest', with: 'Arkangel, Temple Guard, Fange', confirmed: true },
+    { date: '2026-12-11', city: 'Rouen', venue: 'Le 3 Pièces', with: 'Massue', confirmed: true },
+    { date: '2027-01-15', city: 'Nantes', venue: 'Le Ferrailleur', with: 'UNSAFE', confirmed: true },
     { date: '2027-01-30', city: 'Rennes', venue: 'Uzine', with: 'Path of Delusion, To Khaos Dawn', confirmed: true },
     { date: '2026-12-10', city: 'Orléans', venue: 'Le Dropkick', with: 'Pyrecult, Massue', confirmed: true },
     { date: '2026-12-09', city: 'Caen', venue: 'El Camino', with: 'Massue, Pain Society', confirmed: true },
     { date: '2026-06-04', city: 'Nantes', venue: 'CAFK', with: 'Griseville', confirmed: true },
     { date: '2025-12-12', city: 'Nantes', venue: 'Le Ferrailleur', with: 'Coilguns, Cold Capsule, Griseville', confirmed: true },
+    { date: '2025-11-08', city: 'Orléans', venue: 'Le Dropkick', with: 'Mauvaise Foi, Massue', confirmed: true },
+    { date: '2025-11-07', city: 'Rouen', venue: 'Le Fury Bar', with: 'Mauvaise Foi, Massue', confirmed: true },
+    { date: '2025-11-06', city: 'Paris', venue: 'Le Zorba', with: 'Mauvaise Foi', confirmed: true },
     { date: '2025-11-29', city: 'Rennes', venue: 'Ty Anna Tavarn', with: 'Narcotic Wasteland, Recedant Somnia', confirmed: true },
     { date: '2026-10-14', city: 'Limoges', venue: 'Dropkick', with: 'UNSAFE', confirmed: true },
     { date: '2026-10-15', city: 'Toulouse', venue: 'Mécanique des Fluides', with: 'UNSAFE', confirmed: true },
-    { date: '2026-10-17', city: 'Peyrestortes', venue: 'El Paseo', with: 'UNSAFE', confirmed: true },
+    { date: '2026-10-17', city: 'Peyrestortes', venue: 'El Paseo', with: 'UNSAFE, South Side Fury', confirmed: true },
     { date: '2026-11-13', city: 'Nantes', venue: 'Poum Poum T’chak', with: 'Cendres', confirmed: true },
   ],
   photos: [
     {
       file: 'hilldale-promo-12.jpg',
+      credit: 'Nolann Jeanneau (@thegrandchaman)',
       alt: {
         fr: 'Hilldale assis sur des marches de pierre sous un ciel blanc',
         en: 'Hilldale sitting on stone steps under a white sky',
@@ -77,6 +85,7 @@ export const shared: Shared = {
     },
     {
       file: 'hilldale-promo-10.jpg',
+      credit: 'Nolann Jeanneau (@thegrandchaman)',
       alt: {
         fr: 'Hilldale debout devant un mur de béton strié',
         en: 'Hilldale standing in front of a ribbed concrete wall',
@@ -84,6 +93,7 @@ export const shared: Shared = {
     },
     {
       file: 'hilldale-promo-09.jpg',
+      credit: 'Nolann Jeanneau (@thegrandchaman)',
       alt: {
         fr: 'Les quatre membres de Hilldale, plan rapproché devant un mur de béton',
         en: 'The four members of Hilldale, close up, in front of a concrete wall',
@@ -91,6 +101,7 @@ export const shared: Shared = {
     },
     {
       file: 'hilldale-promo-01.jpg',
+      credit: 'Nolann Jeanneau (@thegrandchaman)',
       alt: {
         fr: 'Les quatre membres de Hilldale en silhouette sous une verrière',
         en: 'The four members of Hilldale in silhouette under a glass vault',
@@ -104,8 +115,7 @@ export const shared: Shared = {
     { file: 'hilldale-symbol-white.png', label: { fr: 'Symbole blanc', en: 'Symbol, white' } },
   ],
   heroPhoto: 'hilldale-promo-12.jpg',
-  // Hexis is the comparison made by Breizh Metal; the others are a suggestion for the band to adjust.
-  genres: ['Dark hardcore', 'Blackened hardcore', 'Post-hardcore', 'Metal'],
-  forFansOf: ['Hexis', 'Celeste', 'Amenra', 'Converge'],
+  genres: ['Dark hardcore', 'Blackened hardcore', 'Metallic hardcore', 'Metal'],
+  forFansOf: ['The Acacia Strain', 'End', 'Amenra', 'Converge'],
   setLengthMinutes: 33,
 };

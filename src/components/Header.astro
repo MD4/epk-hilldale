@@ -77,7 +77,7 @@ const topQuote = s.press[0];
     }
 
     <div class="cell cell--booking">
-      <p class="label">{t.booking}</p>
+      <p class="label">{t.booking}{s.booking.agency && ` · ${s.booking.agency}`}</p>
       <p class="strong">{s.booking.name}</p>
       <p><a class="email" href={`mailto:${s.booking.email}`}>{s.booking.email}</a></p>
       <div class="actions">

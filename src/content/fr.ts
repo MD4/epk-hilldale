@@ -6,9 +6,9 @@ export const fr: Strings = {
   shareImageAlt: 'HILLDALE, quatre musiciens assis sur des marches de pierre sous un ciel blanc, le nom du groupe en haut',
   ogLocale: 'fr_FR',
   bioShort:
-    'HILLDALE est un quatuor nantais qui joue un hardcore sombre, mêlé de post-metal, de death et de black metal. Son premier EP, éponyme, est sorti le 31 octobre 2025. Le groupe écrit son premier album, la suite de cet EP.',
+    'HILLDALE est un quatuor nantais qui joue un hardcore sombre, violent et mélancolique, nourri de post-metal, de death et de black metal. Son premier EP, éponyme, est sorti le 31 octobre 2025. Le groupe écrit son premier album, la suite de cet EP.',
   bioLong:
-    'HILLDALE est un quatuor nantais. Son hardcore est sombre, lourd et mélancolique, nourri de post-metal, de death et de black metal : un son grave et compact, des rythmiques écrasantes et un chant qui frappe à chaque phrase. Le premier EP, éponyme, est sorti le 31 octobre 2025, accompagné de trois clips réalisés avec Valentin Clemot (Violent Motion) : Regarde, Agonie et Addictions. Le groupe a tourné en novembre 2025 et terminé l’année en première partie de Coilguns. HILLDALE écrit son premier album, la suite de cet EP.',
+    'HILLDALE est un quatuor nantais qui joue un hardcore sombre, violent et mélancolique. Nourrie de post-metal, de death et de black metal, sa musique est immersive et sans concession : un son compact, des rythmiques écrasantes, un chant qui frappe à chaque phrase. Il y a quelque chose de poisseux, de tenace et d’une grande intensité dans l’identité de HILLDALE. Le premier EP, éponyme, est sorti le 31 octobre 2025, accompagné de trois clips réalisés avec Valentin Clemot (Violent Motion) : Regarde, Agonie et Addictions. Le groupe a tourné en novembre 2025, ouvert pour Coilguns, puis repris la route à l’automne 2026 aux côtés d’UNSAFE et de Massue, jusqu’au Winteriip Fest près de Tours. HILLDALE écrit son premier album, la suite de cet EP.',
   pressKit: 'Dossier de presse',
   bookTheBand: 'Booker le groupe',
   pressKitZip: 'Kit presse (ZIP)',
@@ -16,6 +16,7 @@ export const fr: Strings = {
   lineup: 'Line-up',
   press: 'Presse',
   booking: 'Booking',
+  bandContact: 'Groupe et presse',
   listenWatch: 'Écouter et regarder',
   officialVideo: 'Clip officiel',
   playEp: 'Écouter l’EP ici',

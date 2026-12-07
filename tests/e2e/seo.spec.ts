@@ -60,7 +60,7 @@ for (const [lang, other, locale, otherLocale] of [
       expect(data.url).toBe(`${SITE}/${lang}/`);
       expect(data.foundingLocation.name).toContain('Nantes');
       expect(data.member).toHaveLength(4);
-      expect(data.email).toBe('hilldaledowntempo44@gmail.com');
+      expect(data.email).toBe('youplayibook@gmail.com');
       expect(data.sameAs).toEqual(expect.arrayContaining([
         'https://www.instagram.com/hilldale_band/',
         'https://hilldale44.bandcamp.com/album/hilldale',
