@@ -15,9 +15,10 @@ interface Props {
   description: string;
   /** Path after the language segment, e.g. '' for the EPK page or 'tech/'. */
   path?: string;
+  noindex?: boolean;
 }
 
-const { lang, title, description, path = '' } = Astro.props;
+const { lang, title, description, path = '', noindex = false } = Astro.props;
 const { shared, t } = getContent(lang);
 const { SITE } = shared;
 const urlFor = (l: Lang) => absolute(`${l}/${path}`);
@@ -30,7 +31,7 @@ const urlFor = (l: Lang) => absolute(`${l}/${path}`);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!SITE.indexable && <meta name="robots" content="noindex" />}
+    {(noindex || !SITE.indexable) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={urlFor(lang)} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
     <link rel="alternate" hreflang="x-default" href={urlFor('en')} />

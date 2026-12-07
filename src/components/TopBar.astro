@@ -4,9 +4,11 @@ import { href } from '../lib/paths';
 
 interface Props {
   c: Content;
+  /** Path after the language segment, so switching language keeps the page. */
+  path?: string;
 }
 
-const { c } = Astro.props;
+const { c, path = '' } = Astro.props;
 const other = otherLang(c.lang);
 ---
 
@@ -15,7 +17,7 @@ const other = otherLang(c.lang);
   <nav aria-label={c.lang === 'fr' ? 'Langue' : 'Language'}>
     <span aria-current="true">{c.lang.toUpperCase()}</span>
     <span aria-hidden="true">/</span>
-    <a href={href(`${other}/`)} hreflang={other} lang={other} data-lang-toggle aria-label={c.t.otherLangLabel}>
+    <a href={href(`${other}/${path}`)} hreflang={other} lang={other} data-lang-toggle aria-label={c.t.otherLangLabel}>
       {other.toUpperCase()}
     </a>
   </nav>

@@ -1,7 +1,6 @@
 ---
 import type { Content } from '../lib/content';
-import { BASE_PATH, href } from '../lib/paths';
-import { RIDER_PDF } from '../lib/rider-path.mjs';
+import { href } from '../lib/paths';
 
 interface Props {
   c: Content;
@@ -26,49 +25,18 @@ const { shared: s, t, lang } = Astro.props.c;
       }
     </ul>
     <div class="actions">
+      <a class="btn btn--lock" href={href(`${lang}/rider/`)} data-rider-link>
+        <svg width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="1" y="8" width="14" height="9"></rect><path d="M4 8V5a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        {t.riderTitle}
+      </a>
       <a class="btn btn--outline" href={href(`downloads/hilldale-onesheet-${lang}.pdf`)}>{t.oneSheet}</a>
       <a class="btn btn--outline" href={href('downloads/hilldale-presskit.zip')}>{t.pressKitZip}</a>
     </div>
-    <form class="rider" data-rider data-base={BASE_PATH} data-pdf={RIDER_PDF[lang]} data-wrong={t.riderWrong} data-error={t.riderError}>
-      <p class="label">{t.techSheet}</p>
-      <label class="visually-hidden" for="rider-code">{t.riderCode}</label>
-      <div class="row">
-        <input id="rider-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder={t.riderCode} aria-describedby="rider-message" />
-        <!-- Enabled by the script, so the code is never sent in the address before it runs. -->
-        <button class="btn" type="submit" disabled>{t.riderOpen}</button>
-      </div>
-      <p class="hint" id="rider-message" data-rider-message aria-live="polite">{t.riderHint}</p>
-    </form>
+    <p class="note">{t.techSheetNote}</p>
   </div>
 </section>
-
-<script>
-  import { riderFolder } from '../lib/rider-path.mjs';
-
-  for (const form of document.querySelectorAll<HTMLFormElement>('[data-rider]')) {
-    const input = form.querySelector('input')!;
-    const message = form.querySelector('[data-rider-message]')!;
-    const say = (text: string) => {
-      // Emptied first so a repeated message is announced again.
-      message.textContent = '';
-      requestAnimationFrame(() => (message.textContent = text));
-    };
-    form.querySelector('button')!.disabled = false;
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const { base, pdf, wrong, error } = form.dataset;
-      try {
-        const url = `${base}${await riderFolder(input.value)}${pdf}`;
-        const response = await fetch(url, { method: 'HEAD' });
-        input.setAttribute('aria-invalid', String(!response.ok));
-        if (response.ok) location.href = url;
-        else say(response.status === 404 ? wrong! : error!);
-      } catch {
-        say(error!);
-      }
-    });
-  }
-</script>
 
 <style>
   .split {
@@ -98,43 +66,19 @@ const { shared: s, t, lang } = Astro.props.c;
 
   .actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.75rem;
   }
 
-  .rider {
-    display: grid;
-    gap: 0.5rem;
+  .btn--lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
   }
 
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.75rem;
-  }
-
-  input {
-    min-width: 0;
-    padding: 0.6rem 0.8rem;
-    border: var(--rule) solid var(--ink);
-    background: var(--paper);
-    color: var(--ink);
-    font: inherit;
-    font-size: 1.1rem;
-    letter-spacing: 0.2em;
-  }
-
-  .hint {
+  .note {
     color: var(--muted);
-  }
-
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   @media (max-width: 800px) {

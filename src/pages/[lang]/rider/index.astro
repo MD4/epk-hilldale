@@ -1,0 +1,266 @@
+---
+import TopBar from '../../../components/TopBar.astro';
+import Base from '../../../layouts/Base.astro';
+import { LANGS, getContent, type Lang } from '../../../lib/content';
+import { BASE_PATH, href } from '../../../lib/paths';
+import { RIDER_PDF } from '../../../lib/rider-path.mjs';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const c = getContent(Astro.params.lang as Lang);
+const { shared: s, t, lang } = c;
+const mailto = `mailto:${s.booking.email}?subject=${encodeURIComponent(t.riderMailSubject)}`;
+---
+
+<Base lang={lang} title={`HILLDALE · ${t.riderTitle}`} description={t.riderIntro} path="rider/" noindex>
+  <div class="page">
+    <TopBar c={c} path="rider/" />
+    <main id="main" class="wrap">
+      <div class="column">
+        <a class="back" href={href(`${lang}/#technical`)}>
+          <svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M7 1 1 7l6 6"></path>
+          </svg>
+          {t.riderBack}
+        </a>
+
+        <div class="intro">
+          <p class="label">{t.pressKit}</p>
+          <h1>{t.riderTitle}</h1>
+          <p class="lead">{t.riderIntro}</p>
+        </div>
+
+        <div class="code" data-rider data-state="idle" data-base={BASE_PATH} data-pdf={RIDER_PDF[lang]}
+          data-paste={t.riderPaste} data-wrong={t.riderWrong} data-error={t.riderError} data-ok={t.riderOk}>
+          <label class="label" for="rider-code">{t.riderCode}</label>
+          <div class="boxes">
+            {[0, 1, 2, 3, 4, 5].map((i) => <span class="box" aria-hidden="true" data-active={i === 0 ? '' : undefined}></span>)}
+            <!-- One real field under the six boxes: paste, numeric keypads and screen readers see a single input. -->
+            <input id="rider-code" inputmode="numeric" autocomplete="one-time-code" autofocus aria-describedby="rider-message" />
+          </div>
+          <p class="message" id="rider-message" aria-live="polite">
+            <span data-rider-message>{t.riderPaste}</span>
+            <a data-rider-fallback hidden>{t.riderFallback}</a>
+          </p>
+          <noscript><p class="message">{t.riderNoScript}</p></noscript>
+        </div>
+
+        <div class="ask">
+          <p>{t.riderHint}</p>
+          <a class="btn btn--outline" href={mailto}>{t.riderAsk}</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</Base>
+
+<script>
+  import { riderFolder } from '../../../lib/rider-path.mjs';
+
+  const root = document.querySelector<HTMLElement>('[data-rider]')!;
+  const input = root.querySelector('input')!;
+  const boxes = [...root.querySelectorAll<HTMLElement>('.box')];
+  const message = root.querySelector<HTMLElement>('[data-rider-message]')!;
+  const fallback = root.querySelector<HTMLAnchorElement>('[data-rider-fallback]')!;
+  const { base, pdf, paste, wrong, error, ok } = root.dataset;
+  let attempt = 0;
+
+  const say = (text: string) => {
+    // Emptied first so a repeated message is announced again.
+    message.textContent = '';
+    requestAnimationFrame(() => (message.textContent = text));
+  };
+
+  const draw = () => {
+    const code = input.value;
+    boxes.forEach((box, i) => {
+      box.textContent = code[i] ?? '';
+      box.toggleAttribute('data-active', i === Math.min(code.length, 5));
+    });
+  };
+
+  const check = async (code: string) => {
+    const mine = ++attempt;
+    try {
+      const url = `${base}${await riderFolder(code)}${pdf}`;
+      const response = await fetch(url, { method: 'HEAD' });
+      if (mine !== attempt) return;
+      if (response.ok) {
+        root.dataset.state = 'ok';
+        input.setAttribute('aria-invalid', 'false');
+        fallback.href = url;
+        fallback.hidden = false;
+        say(ok!);
+        location.href = url;
+      } else if (response.status === 404) {
+        root.dataset.state = 'wrong';
+        input.setAttribute('aria-invalid', 'true');
+        input.value = '';
+        draw();
+        say(wrong!);
+      } else {
+        say(error!);
+      }
+    } catch {
+      if (mine === attempt) say(error!);
+    }
+  };
+
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 6);
+    attempt++;
+    if (root.dataset.state !== 'idle') {
+      root.dataset.state = 'idle';
+      input.removeAttribute('aria-invalid');
+      fallback.hidden = true;
+      say(paste!);
+    }
+    draw();
+    if (input.value.length === 6) check(input.value);
+  });
+  draw();
+</script>
+
+<style>
+  .page {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem 4rem;
+  }
+
+  .column {
+    width: min(100%, 37.5rem);
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    justify-self: start;
+  }
+
+  .intro {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: var(--rule-thick) solid var(--ink);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3.75rem, 13vw, 6rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+  }
+
+  .code {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .boxes {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+    max-width: 30rem;
+  }
+
+  .box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 5 / 6;
+    border: var(--rule) solid var(--ink);
+    background: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.2rem, 9vw, 3.25rem);
+  }
+
+  /* The active box shows where the next digit goes: the field's focus mark. */
+  .boxes:focus-within .box[data-active] {
+    border-width: 3px;
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  [data-state='wrong'] .box {
+    border-width: 3px;
+    border-color: #b00020;
+  }
+
+  [data-state='ok'] .box {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  [data-state='ok'] .boxes .box[data-active] {
+    outline: none;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: 0;
+    font-size: 16px;
+    cursor: text;
+  }
+
+  .message {
+    min-height: 1.5rem;
+    color: var(--muted);
+  }
+
+  [data-state='wrong'] .message {
+    color: #b00020;
+    font-weight: 600;
+  }
+
+  [data-state='ok'] .message {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .message a {
+    margin-left: 0.5rem;
+  }
+
+  .ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: var(--rule) solid var(--ink);
+  }
+
+  .ask .btn {
+    font-size: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .ask .btn {
+      width: 100%;
+    }
+  }
+</style>
